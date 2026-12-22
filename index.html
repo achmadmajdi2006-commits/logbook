@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#0b2c59" name="theme-color"/>
+  <title>
+   Logbook Anggota KKNT Kelompok 46
+  </title>
+  <style>
+   :root {
+  --navy:#09264d;
+  --blue:#1459a6;
+  --bright:#287fe0;
+  --sky:#eaf4ff;
+  --ink:#152b46;
+  --muted:#63758b;
+  --line:#d8e5f2;
+  --white:#fff;
+  --shadow:0 18px 55px rgba(11,48,91,.11);
+}
+* {
+  box-sizing:border-box;
+}
+html {
+  scroll-behavior:smooth;
+}
+body {
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,#f3f8ff 0,#fff 55%,#f6faff 100%);
+  min-height:100vh;
+}
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.28;
+  background-image:radial-gradient(#8cb9e9 1px,transparent 1px);
+  background-size:24px 24px;
+  mask-image:linear-gradient(to bottom,black,transparent 70%);
+}
+.topbar {
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 clamp(18px,5vw,76px);
+  background:rgba(255,255,255,.82);
+  border-bottom:1px solid #e5eef8;
+  backdrop-filter:blur(14px);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:800;
+  color:var(--navy);
+  letter-spacing:.02em;
+}
+.brand-mark {
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:linear-gradient(145deg,#0a2b57,#2f86e8);
+  display:grid;
+  place-items:center;
+  color:white;
+  box-shadow:0 7px 18px #1c62ad38;
+}
+.brand-mark svg {
+  width:21px;
+}
+.top-tag {
+  font-size:12px;
+  font-weight:700;
+  color:#32689e;
+  background:#eaf4ff;
+  padding:8px 13px;
+  border-radius:99px;
+}
+main {
+  width:min(1240px,calc(100% - 36px));
+  margin:0 auto;
+  position:relative;
+}
+.hero {
+  margin:42px auto 26px;
+  position:relative;
+  overflow:hidden;
+  border-radius:28px;
+  padding:clamp(28px,5vw,64px);
+  background:radial-gradient(circle at 85% 20%,#3e91e8 0,transparent 26%),linear-gradient(120deg,#08264d 0%,#104b8d 60%,#176bc0 100%);
+  color:#fff;
+  box-shadow:0 25px 60px #0c3d7130;
+  animation:rise .7s ease both;
+}
+.hero:after {
+  content:"46";
+  position:absolute;
+  right:4%;
+  bottom:-75px;
+  font-size:clamp(150px,25vw,300px);
+  font-weight:900;
+  line-height:1;
+  color:#ffffff0d;
+  letter-spacing:-.09em;
+}
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-transform:uppercase;
+  letter-spacing:.16em;
+  font-size:11px;
+  font-weight:800;
+  color:#c8e2ff;
+}
+.eyebrow:before {
+  content:"";
+  width:24px;
+  height:2px;
+  background:#8cc5ff;
+}
+.hero h1 {
+  font-size:clamp(32px,5.4vw,62px);
+  line-height:1.08;
+  letter-spacing:-.045em;
+  margin:18px 0 12px;
+  max-width:760px;
+}
+.hero h1 span {
+  color:#9bd0ff;
+}
+.hero p {
+  margin:0;
+  color:#d7eaff;
+  font-size:clamp(14px,1.7vw,17px);
+  max-width:610px;
+  line-height:1.7;
+}
+.hero-bottom {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-top:28px;
+  position:relative;
+  z-index:1;
+}
+.hero-pill {
+  border:1px solid #ffffff38;
+  background:#ffffff14;
+  padding:10px 14px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:700;
+  backdrop-filter:blur(6px);
+}
+.search-panel {
+  background:#fff;
+  border:1px solid #e1ebf6;
+  border-radius:20px;
+  padding:22px;
+  box-shadow:var(--shadow);
+  margin:0 0 28px;
+  animation:rise .8s .08s ease both;
+}
+.search-label {
+  display:block;
+  font-size:13px;
+  font-weight:800;
+  color:var(--navy);
+  margin:0 0 11px;
+}
+.search-wrap {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border:1.5px solid #d7e5f4;
+  border-radius:14px;
+  padding:0 15px;
+  height:58px;
+  transition:.25s;
+  background:#fbfdff;
+}
+.search-wrap:focus-within {
+  border-color:#3989df;
+  box-shadow:0 0 0 4px #2e83d51a;
+  background:#fff;
+}
+.search-wrap svg {
+  width:20px;
+  flex:none;
+  color:#5083b7;
+}
+.search-wrap input {
+  border:0;
+  outline:0;
+  background:transparent;
+  width:100%;
+  font:inherit;
+  color:var(--ink);
+  font-size:15px;
+}
+.search-wrap input::placeholder {
+  color:#91a2b6;
+}
+.search-hint {
+  font-size:12px;
+  color:#7b8da2;
+  margin:10px 2px 0;
+}
+.results-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:30px 2px 15px;
+}
+.results-head h2 {
+  margin:0;
+  color:var(--navy);
+  font-size:20px;
+  letter-spacing:-.02em;
+}
+.count {
+  font-size:12px;
+  font-weight:800;
+  color:#3975b3;
+  background:#eaf4ff;
+  padding:7px 11px;
+  border-radius:99px;
+}
+.member-grid {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:13px;
+  margin-bottom:52px;
+}
+.member-card {
+  border:1px solid #e1ebf6;
+  background:#fff;
+  border-radius:16px;
+  padding:17px 15px;
+  text-align:left;
+  cursor:pointer;
+  min-width:0;
+  box-shadow:0 6px 20px #123e6c08;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  animation:fade .45s ease both;
+}
+.member-card:hover {
+  transform:translateY(-4px);
+  border-color:#9bc5ef;
+  box-shadow:0 15px 30px #123e6c15;
+}
+.avatar {
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#e2f1ff,#c7e2ff);
+  color:#1459a6;
+  font-weight:900;
+  font-size:13px;
+  margin-bottom:13px;
+}
+.member-name {
+  font-size:13px;
+  font-weight:800;
+  line-height:1.4;
+  color:#17385e;
+  overflow-wrap:anywhere;
+}
+.member-program {
+  font-size:11px;
+  color:#8091a5;
+  margin-top:5px;
+}
+.member-open {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:#2676c8;
+  font-size:11px;
+  font-weight:800;
+  margin-top:13px;
+}
+.empty {
+  padding:34px 20px;
+  text-align:center;
+  color:#71839a;
+  background:#fff;
+  border:1px dashed #cbdced;
+  border-radius:16px;
+}
+.empty strong {
+  display:block;
+  color:#23466c;
+  margin-bottom:5px;
+}
+.detail {
+  display:none;
+  margin:28px 0 60px;
+  animation:rise .45s ease both;
+}
+.detail.active {
+  display:block;
+}
+.detail-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:16px;
+  flex-wrap:wrap;
+}
+.back-btn,.print-btn {
+  border:1px solid #d8e6f4;
+  background:#fff;
+  border-radius:11px;
+  padding:10px 14px;
+  color:#225d9a;
+  font-weight:800;
+  font-size:12px;
+  cursor:pointer;
+  transition:.2s;
+}
+.back-btn:hover,.print-btn:hover {
+  background:#edf6ff;
+  border-color:#9dc5ec;
+}
+.print-btn {
+  background:#1459a6;
+  color:#fff;
+  border-color:#1459a6;
+}
+.print-btn:hover {
+  background:#0c447f;
+  color:#fff;
+}
+.profile {
+  background:linear-gradient(110deg,#0b2c59,#1769b8);
+  border-radius:19px;
+  color:#fff;
+  padding:22px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  box-shadow:0 14px 32px #164d8626;
+}
+.profile h2 {
+  margin:0 0 5px;
+  font-size:clamp(20px,3vw,28px);
+  letter-spacing:-.03em;
+}
+.profile p {
+  margin:0;
+  color:#d4e9ff;
+  font-size:13px;
+}
+.profile-id {
+  font-size:12px;
+  color:#d9ecff;
+  text-align:right;
+  line-height:1.7;
+}
+.profile-id strong {
+  display:block;
+  color:#fff;
+  font-size:14px;
+}
+.table-card {
+  margin-top:16px;
+  background:#fff;
+  border:1px solid #dce8f5;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.table-title {
+  padding:17px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid #e5eef7;
+}
+.table-title strong {
+  font-size:14px;
+  color:#173b65;
+}
+.table-title span {
+  font-size:11px;
+  color:#7790aa;
+}
+.table-scroll {
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+}
+.log-table {
+  width:100%;
+  min-width:1060px;
+  border-collapse:separate;
+  border-spacing:0;
+  font-size:12px;
+  line-height:1.55;
+}
+.log-table th {
+  background:#eaf4ff;
+  color:#174b80;
+  text-align:left;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.035em;
+  padding:14px 12px;
+  border-bottom:1px solid #d5e5f5;
+  border-right:1px solid #dce8f4;
+  vertical-align:middle;
+}
+.log-table td {
+  padding:13px 12px;
+  vertical-align:top;
+  border-bottom:1px solid #e8eff7;
+  border-right:1px solid #edf2f8;
+  color:#40556d;
+}
+.log-table tr:last-child td {
+  border-bottom:0;
+}
+.log-table tbody tr:nth-child(even) {
+  background:#f8fbff;
+}
+.log-table tbody tr:hover {
+  background:#eff7ff;
+}
+.log-table td:first-child,.log-table td:nth-child(2),.log-table td:nth-child(3) {
+  text-align:center;
+  font-weight:700;
+  color:#1d5e9e;
+  white-space:nowrap;
+}
+.log-table th:last-child,.log-table td:last-child {
+  border-right:0;
+  min-width:76px;
+}
+.note {
+  margin:13px 2px;
+  color:#8091a5;
+  font-size:11px;
+}
+.footer {
+  text-align:center;
+  padding:22px 0 34px;
+  color:#8495a9;
+  font-size:11px;
+}
+.footer b {
+  color:#356b9e;
+}
+@keyframes rise {
+  from {
+    opacity:0;
+    transform:translateY(16px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity:0;
+    transform:translateY(8px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+@media(max-width:1000px) {
+  .member-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+@media(max-width:640px) {
+  .topbar {
+    height:62px;
+    padding:0 16px;
+  }
+  .top-tag {
+    font-size:10px;
+    padding:7px 9px;
+  }
+  main {
+    width:calc(100% - 24px);
+  }
+  .hero {
+    margin:22px auto 18px;
+    border-radius:21px;
+    padding:28px 22px;
+  }
+  .hero h1 {
+    font-size:34px;
+  }
+  .hero-bottom {
+    flex-wrap:wrap;
+  }
+  .search-panel {
+    padding:16px;
+    border-radius:16px;
+  }
+  .member-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+  .member-card {
+    padding:13px 11px;
+  }
+  .member-name {
+    font-size:12px;
+  }
+  .profile {
+    align-items:flex-start;
+    flex-direction:column;
+    padding:19px;
+  }
+  .profile-id {
+    text-align:left;
+  }
+  .table-title {
+    padding:14px;
+  }
+  .log-table {
+    min-width:980px;
+  }
+  .detail-top {
+    align-items:stretch;
+  }
+  .back-btn,.print-btn {
+    flex:1;
+  }
+  .footer {
+    padding-bottom:22px;
+  }
+}
+@media(max-width:380px) {
+  .member-grid {
+    grid-template-columns:1fr;
+  }
+  .hero h1 {
+    font-size:30px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+@media print {
+  body {
+    background:#fff;
+  }
+  .topbar,.hero,.search-panel,.results-head,.member-grid,.detail-top,.footer,.note {
+    display:none!important;
+  }
+  main {
+    width:100%;
+    margin:0;
+  }
+  .detail {
+    display:block!important;
+    margin:0;
+  }
+  .profile {
+    background:#fff;
+    color:#000;
+    box-shadow:none;
+    border:1px solid #bbb;
+  }
+  .profile p,.profile-id {
+    color:#333;
+  }
+  .profile-id strong {
+    color:#000;
+  }
+  .table-card {
+    box-shadow:none;
+    border:0;
+  }
+  .table-title {
+    padding:8px 0;
+  }
+  .table-scroll {
+    overflow:visible;
+  }
+  .log-table {
+    min-width:0;
+    font-size:8px;
+  }
+  .log-table th,.log-table td {
+    padding:5px 4px;
+    color:#000!important;
+  }
+  .log-table th {
+    background:#e8f1fa!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .log-table tbody tr:nth-child(even) {
+    background:#f7faff!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .detail {
+    page-break-after:always;
+  }
+  .detail:last-child {
+    page-break-after:auto;
+  }
+}
+
+/* Intro screen — opening page */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 28px;
+  color: #ffffff;
+  background: radial-gradient(circle at 50% 38%, #1d66ad 0, #0d3d76 36%, #061b39 100%);
+  transition: opacity .7s ease, visibility .7s ease, transform .7s ease;
+}
+.intro-screen::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  opacity: .16;
+  background-image: linear-gradient(#b9d9ff22 1px, transparent 1px), linear-gradient(90deg, #b9d9ff22 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse at center, #000 12%, transparent 78%);
+}
+.intro-hidden {
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(1.025);
+  pointer-events: none;
+}
+.intro-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 560px);
+  text-align: center;
+  animation: intro-rise 1s cubic-bezier(.2,.7,.2,1) both;
+}
+.intro-symbol {
+  display: grid;
+  width: 78px;
+  height: 78px;
+  place-items: center;
+  margin: 0 auto 24px;
+  border: 1px solid #ffffff55;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #ffffff26, #ffffff0a);
+  box-shadow: 0 14px 45px #020e2540, inset 0 1px #ffffff55;
+  transform: rotate(-7deg);
+  animation: symbol-float 4s ease-in-out infinite;
+}
+.intro-symbol span {
+  font-size: 31px;
+  font-weight: 900;
+  letter-spacing: -.08em;
+}
+.intro-kicker {
+  margin: 0 0 15px;
+  color: #b9dcff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .24em;
+}
+.intro-content h1 {
+  margin: 0;
+  font-size: clamp(42px, 8vw, 76px);
+  line-height: .98;
+  letter-spacing: -.065em;
+  font-weight: 900;
+}
+.intro-content h1 span {
+  color: #8fc8ff;
+}
+.intro-divider {
+  width: 54px;
+  height: 3px;
+  margin: 26px auto 20px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #7fc2ff, #ffffff);
+}
+.intro-credit {
+  margin: 0;
+  color: #d5eaff;
+  font-size: 12px;
+  letter-spacing: .22em;
+}
+.intro-credit strong {
+  color: #ffffff;
+  font-size: 15px;
+  letter-spacing: .2em;
+}
+.intro-subtitle {
+  margin: 10px 0 28px;
+  color: #9fc6ed;
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+.intro-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 50px;
+  padding: 0 23px;
+  border: 1px solid #ffffff65;
+  border-radius: 14px;
+  color: #0b3567;
+  background: #ffffff;
+  box-shadow: 0 12px 30px #00152c55;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.intro-button:hover {
+  transform: translateY(-3px);
+  background: #eaf5ff;
+  box-shadow: 0 17px 36px #00152c70;
+}
+.intro-button span {
+  font-size: 19px;
+  transition: transform .25s ease;
+}
+.intro-button:hover span {
+  transform: translateX(4px);
+}
+.intro-orbit {
+  position: absolute;
+  width: min(72vw, 680px);
+  aspect-ratio: 1;
+  border: 1px solid #c3e1ff16;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: orbit-pulse 8s ease-in-out infinite;
+}
+.intro-orbit-one {
+  transform: scale(1.1);
+}
+.intro-orbit-two {
+  width: min(92vw, 900px);
+  animation-delay: -3s;
+}
+.intro-bottom {
+  position: absolute;
+  right: 18px;
+  bottom: 20px;
+  left: 18px;
+  color: #8eb7df;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-align: center;
+}
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes symbol-float {
+  0%, 100% { transform: translateY(0) rotate(-7deg); }
+  50% { transform: translateY(-8px) rotate(-3deg); }
+}
+@keyframes orbit-pulse {
+  0%, 100% { opacity: .45; transform: scale(1); }
+  50% { opacity: .9; transform: scale(1.04); }
+}
+@media (max-width: 480px) {
+  .intro-screen { padding: 20px; }
+  .intro-symbol { width: 68px; height: 68px; border-radius: 20px; }
+  .intro-bottom { font-size: 8px; letter-spacing: .12em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-content, .intro-symbol, .intro-orbit { animation: none !important; }
+  .intro-screen, .intro-button { transition: none !important; }
+}
+  </style>
+ </head>
+ <body>
+  <div aria-label="Intro website" class="intro-screen" id="introScreen" role="dialog">
+   <div class="intro-orbit intro-orbit-one">
+   </div>
+   <div class="intro-orbit intro-orbit-two">
+   </div>
+   <div class="intro-content">
+    <div aria-hidden="true" class="intro-symbol">
+     <span>
+      46
+     </span>
+    </div>
+    <p class="intro-kicker">
+     KKNT &middot; KELOMPOK 46
+    </p>
+    <h1>
+     LOGBOOK
+     <br/>
+     <span>
+      ANGGOTA
+     </span>
+    </h1>
+    <div class="intro-divider">
+    </div>
+    <p class="intro-credit">
+     WEBSITE BY
+     <strong>
+      ADIT
+     </strong>
+    </p>
+    <p class="intro-subtitle">
+     Digital Activity Journal &middot; 2026
+    </p>
+    <button class="intro-button" id="enterWebsite" type="button">
+     Masuk ke Website
+     <span aria-hidden="true">
+      &rarr;
+     </span>
+    </button>
+   </div>
+   <div class="intro-bottom">
+    DOKUMENTASI KEGIATAN &middot; KKNT KELOMPOK 46
+   </div>
+  </div>
+  <header class="topbar">
+   <div class="brand">
+    <div class="brand-mark">
+     <svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z">
+      </path>
+      <path d="M4 5.5v16M8 7h8M8 11h8">
+      </path>
+     </svg>
+    </div>
+    <span>
+     KKNT
+     <b>
+      KELOMPOK 46
+     </b>
+    </span>
+   </div>
+   <div class="top-tag">
+    LOGBOOK DIGITAL
+   </div>
+  </header>
+  <main>
+   <section class="hero">
+    <div class="eyebrow">
+     Catatan kegiatan mahasiswa
+    </div>
+    <h1>
+     LOGBOOK ANGGOTA
+     <br/>
+     <span>
+      KKNT KELOMPOK 46
+     </span>
+    </h1>
+    <p>
+     Dokumentasi kegiatan, implementasi kompetensi, hasil yang dicapai, serta evaluasi seluruh anggota kelompok.
+    </p>
+    <div class="hero-bottom">
+     <div class="hero-pill">
+      10 Anggota
+     </div>
+     <div class="hero-pill">
+      6 Pertemuan per anggota
+     </div>
+     <div class="hero-pill">
+      Arsip kegiatan 2026
+     </div>
+    </div>
+   </section>
+   <section class="search-panel">
+    <label class="search-label" for="search">
+     Cari nama anggota
+    </label>
+    <div class="search-wrap">
+     <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+      <circle cx="10.8" cy="10.8" r="6.8">
+      </circle>
+      <path d="m16 16 5 5">
+      </path>
+     </svg>
+     <input autocomplete="off" id="search" placeholder="Ketik nama mahasiswa, misalnya A. Majdi Halawi..." type="search"/>
+    </div>
+    <div class="search-hint">
+     Ketik nama untuk menyaring anggota, lalu pilih nama untuk membuka tabel logbook.
+    </div>
+   </section>
+   <div class="results-head">
+    <h2 id="listTitle">
+     Daftar Anggota
+    </h2>
+    <span class="count" id="count">
+     10 anggota
+    </span>
+   </div>
+   <section class="member-grid" id="memberGrid">
+   </section>
+   <section class="detail" id="detail">
+   </section>
+   <footer class="footer">
+    Dibuat untuk dokumentasi
+    <b>
+     KKNT Kelompok 46
+    </b>
+    &middot; Logbook Anggota
+   </footer>
+  </main>
+  <script>
+   const members = [
+  {
+    "name": "A. Majdi Halawi",
+    "nim": "2402310095",
+    "program": "Informatika",
+    "competency": "Software Quality and Reliability",
+    "entries": [
+      [
+        "1",
+        "15/09/2026",
+        "1",
+        "Observasi",
+        "Software Quality and Reliability",
+        "Data kebutuhan awal sistem backend teridentifikasi",
+        "Dokumentasi sistem lama belum lengkap",
+        "Wawancara lanjutan dengan perangkat desa",
+        ""
+      ],
+      [
+        "2",
+        "23/09/2026",
+        "2",
+        "Proses klasifikasi data arsip desa",
+        "Software Quality and Reliability",
+        "Struktur kategori data arsip selaras dengan backend",
+        "Penamaan berkas fisik kurang seragam",
+        "Standardisasi kode penamaan arsip",
+        ""
+      ],
+      [
+        "3",
+        "01/10/2026",
+        "3",
+        "Scanning dan digitalisasi data arsip desa",
+        "Software Quality and Reliability",
+        "Berkas digital siap diuji pada sistem penyimpanan",
+        "Beberapa file hasil scan berukuran besar",
+        "Kompresi berkas tanpa mengurangi kualitas",
+        ""
+      ],
+      [
+        "4",
+        "10/10/2026",
+        "4",
+        "Finishing dan bug fixing village archive software",
+        "Software Quality and Reliability ( Finishing & perbaikan bug backend SIMA Desa)",
+        "Sistem backend berjalan stabil",
+        "Ditemukan bug pada fitur pencarian arsip",
+        "Perbaikan query dan pengujian ulang",
+        ""
+      ],
+      [
+        "5",
+        "14/10/2026",
+        "5",
+        "Pra-UAT dan pengujian sistem data arsip desa",
+        "Software Quality and Reliability",
+        "Skenario uji reliabilitas backend berjalan lancar",
+        "Respon server sempat melambat saat unggah massal",
+        "Optimasi pemrosesan unggahan pada backend",
+        ""
+      ],
+      [
+        "6",
+        "28/10/2026",
+        "6",
+        "UAT Website SIMA Desa dan pemasangan pamflet SOP Digital",
+        "Software Quality and Reliability",
+        "Sistem backend berjalan stabil dan diterima pengguna",
+        "Tidak ada kendala berarti",
+        "Monitoring rutin pasca-implementasi",
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "Dimas Dwi Baskara PP",
+    "nim": "2402310192",
+    "program": "Informatika",
+    "competency": "Web Programming",
+    "entries": [
+      [
+        "1",
+        "15/09/2026",
+        "1",
+        "Observasi",
+        "Web Programming",
+        "Referensi kebutuhan antarmuka pengguna diperoleh",
+        "Preferensi tampilan perangkat desa beragam",
+        "Menyusun rancangan wireframe sederhana",
+        ""
+      ],
+      [
+        "2",
+        "23/09/2026",
+        "2",
+        "Proses klasifikasi data arsip desa",
+        "Web Programming",
+        "Struktur menu navigasi sesuai kategori arsip",
+        "Kategori arsip cukup banyak",
+        "Mengelompokkan menu dengan dropdown",
+        ""
+      ],
+      [
+        "3",
+        "01/10/2026",
+        "3",
+        "Scanning dan digitalisasi data arsip desa",
+        "Web Programming",
+        "Pratinjau dokumen digital tampil rapi di web",
+        "Ukuran pratinjau dokumen belum seragam",
+        "Penyesuaian CSS pada komponen viewer",
+        ""
+      ],
+      [
+        "4",
+        "10/10/2026",
+        "4",
+        "Finishing dan bug fixing village archive software",
+        "Web Programming (Penyempurnaan frontend Website SIMA Desa)",
+        "Tampilan web responsif dan mudah digunakan",
+        "Tata letak kurang rapi di layar kecil",
+        "Perbaikan media query CSS",
+        ""
+      ],
+      [
+        "5",
+        "14/10/2026",
+        "5",
+        "Pra-UAT dan pengujian sistem data arsip desa",
+        "Web Programming",
+        "Seluruh tombol dan navigasi berfungsi baik",
+        "Beberapa teks label kurang jelas",
+        "Revisi penamaan label antarmuka",
+        ""
+      ],
+      [
+        "6",
+        "28/10/2026",
+        "6",
+        "UAT Website SIMA Desa dan pemasangan pamflet SOP Digital",
+        "Web Programming",
+        "Tampilan web responsif dan mudah digunakan pengguna",
+        "Tidak ada kendala berarti",
+        "Dokumentasi antarmuka final",
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "Ibnu Hasyim",
+    "nim": "2402310100",
+    "program": "Informatika",
+    "competency": "Database",
+    "entries": [
+      [
+        "1",
+        "15/09/2026",
+        "1",
+        "Observasi",
+        "Database",
+        "Rancangan skema tabel basis data awal tersusun",
+        "Atribut arsip lama belum terpetakan penuh",
+        "Melengkapi kamus data bersama tim",
+        ""
+      ],
+      [
+        "2",
+        "23/09/2026",
+        "2",
+        "Proses klasifikasi data arsip desa",
+        "Database",
+        "Relasi tabel kategori arsip terdefinisi rapi",
+        "Ditemukan duplikasi data arsip fisik",
+        "Validasi dan penghapusan data ganda",
+        ""
+      ],
+      [
+        "3",
+        "01/10/2026",
+        "3",
+        "Scanning dan digitalisasi data arsip desa",
+        "Database (Integrasi & migrasi data hasil scanning ke database )",
+        "Data arsip tersimpan terstruktur",
+        "Format tanggal beberapa dokumen berbeda",
+        "Normalisasi format tanggal saat impor",
+        ""
+      ],
+      [
+        "4",
+        "10/10/2026",
+        "4",
+        "Finishing dan bug fixing village archive software",
+        "Database",
+        "Koneksi dan integritas database terjaga",
+        "Indeks pencarian kurang optimal",
+        "Penambahan indexing pada kolom utama",
+        ""
+      ],
+      [
+        "5",
+        "14/10/2026",
+        "5",
+        "Pra-UAT dan pengujian sistem data arsip desa",
+        "Database",
+        "Seluruh data hasil migrasi terbaca akurat",
+        "Tidak ada kendala berarti",
+        "Pembuatan backup database berkala",
+        ""
+      ],
+      [
+        "6",
+        "28/10/2026",
+        "6",
+        "UAT Website SIMA Desa dan pemasangan pamflet SOP Digital",
+        "Database",
+        "Data arsip tersimpan terstruktur dan siap pakai",
+        "Tidak ada kendala berarti",
+        "Serah terima akses backup ke operator",
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "Qorin Sifa Ekafasba",
+    "nim": "2402310233",
+    "program": "Informatika",
+    "competency": "Software Analysis and Design",
+    "entries": [
+      [
+        "1",
+        "15/09/2026",
+        "1",
+        "Observasi",
+        "Software Analysis and Design",
+        "Analisis kebutuhan fungsional sistem tersusun",
+        "Alur kerja desa masih semi-manual",
+        "Pemetaan use case sistem arsip",
+        ""
+      ],
+      [
+        "2",
+        "23/09/2026",
+        "2",
+        "Proses klasifikasi data arsip desa",
+        "Software Analysis and Design",
+        "Diagram alur klasifikasi data terverifikasi",
+        "Ada arsip tanpa keterangan tahun",
+        "Penambahan kolom catatan opsional",
+        ""
+      ],
+      [
+        "3",
+        "01/10/2026",
+        "3",
+        "Scanning dan digitalisasi data arsip desa",
+        "Software Analysis and Design",
+        "Alur unggah hasil scan sesuai desain",
+        "Urutan input berkas kurang efisien",
+        "Penyederhanaan alur form unggah",
+        ""
+      ],
+      [
+        "4",
+        "10/10/2026",
+        "4",
+        "Finishing dan bug fixing village archive software",
+        "Software Analysis and Design",
+        "Rancangan dan fungsi sistem saling selaras",
+        "Ditemukan alur validasi yang terlewat",
+        "Pencatatan daftar perbaikan ke tim",
+        ""
+      ],
+      [
+        "5",
+        "14/10/2026",
+        "5",
+        "Pra-UAT dan pengujian sistem data arsip desa",
+        "Software Analysis and Design (Pelaksanaan Pra-UAT & skenario uji)",
+        "Terdeteksinya bug sebelum UAT",
+        "Beberapa skenario uji belum tercatat rapi",
+        "Pembaruan dokumen skenario pengujian",
+        ""
+      ],
+      [
+        "6",
+        "28/10/2026",
+        "6",
+        "UAT Website SIMA Desa dan pemasangan pamflet SOP Digital",
+        "Software Analysis and Design",
+        "Seluruh skenario UAT lulus tanpa bug kritis",
+        "Tidak ada kendala berarti",
+        "Penyusunan rekap hasil pengujian akhir",
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "Muhammad Rois Arif",
+    "nim": "2402310044",
+    "program": "Informatika",
+    "competency": "Computer Network",
+    "entries": [
+      [
+        "1",
+        "15/09/2026",
+        "1",
+        "Observasi",
+        "Computer Network",
+        "Kondisi jaringan dan perangkat desa terpetakan",
+        "Kecepatan internet kantor sempat fluktuatif",
+        "Rencana opsi akses jaringan lokal (LAN)",
+        ""
+      ],
+      [
+        "2",
+        "23/09/2026",
+        "2",
+        "Proses klasifikasi data arsip desa",
+        "Computer Network",
+        "Skema berbagi folder klasifikasi tim siap",
+        "Hak akses folder lokal belum seragam",
+        "Pengaturan ulang izin akses pengguna",
+        ""
+      ],
+      [
+        "3",
+        "01/10/2026",
+        "3",
+        "Scanning dan digitalisasi data arsip desa",
+        "Computer Network",
+        "Transfer berkas scan antarperangkat lancar",
+        "Koneksi Wi-Fi sempat terputus",
+        "Pengecekan posisi router dan kabel LAN",
+        ""
+      ],
+      [
+        "4",
+        "10/10/2026",
+        "4",
+        "Finishing dan bug fixing village archive software",
+        "Computer Network",
+        "Lingkungan server lokal siap diuji",
+        "Konfigurasi port sempat bentrok",
+        "Penyesuaian port pada server lokal",
+        ""
+      ],
+      [
+        "5",
+        "14/10/2026",
+        "5",
+        "Pra-UAT dan pengujian sistem data arsip desa",
+        "Computer Network (Konfigurasi deployment & akses lokal/online)",
+        "Website dapat diakses melalui jaringan lokal/online",
+        "Akses perangkat lain perlu penyetelan IP",
+        "Dokumentasi alamat akses dan IP statis",
+        ""
+      ],
+      [
+        "6",
+        "28/10/2026",
+        "6",
+        "UAT Website SIMA Desa dan pemasangan pamflet SOP Digital",
+        "Computer Network",
+        "Website dapat diakses oleh perangkat desa",
+        "Tidak ada kendala berarti",
+        "Panduan singkat akses bagi operator desa",
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "Hanson Lyra Syahputra",
+    "nim": "2402310096",
+    "program": "Informatika",
+    "competency": "Multimedia",
+    "entries": [
+      [
+        "1",
+        "15/09/2026",
+        "1",
+        "Observasi",
+        "Multimedia",
+        "Referensi identitas visual dan lokasi pamflet diperoleh",
+        "Ruang tempel pamflet terbatas",
+        "Menyesuaikan ukuran cetak pamflet",
+        ""
+      ],
+      [
+        "2",
+        "23/09/2026",
+        "2",
+        "Proses klasifikasi data arsip desa",
+        "Multimedia",
+        "Dokumentasi visual klasifikasi arsip terkumpul",
+        "Pencahayaan ruangan kurang merata",
+        "Penyesuaian kecerahan saat penyuntingan",
+        ""
+      ],
+      [
+        "3",
+        "01/10/2026",
+        "3",
+        "Scanning dan digitalisasi data arsip desa",
+        "Multimedia",
+        "Aset visual panduan digitalisasi siap digunakan",
+        "Kualitas hasil scan beberapa arsip pudar",
+        "Peningkatan kontras pada citra dokumen",
+        ""
+      ],
+      [
+        "4",
+        "10/10/2026",
+        "4",
+        "Finishing dan bug fixing village archive software",
+        "Multimedia",
+        "Draf desain pamflet SOP Digital selesai",
+        "Revisi minor tata letak teks panduan",
+        "Finalisasi desain dan ekspor siap cetak",
+        ""
+      ],
+      [
+        "5",
+        "14/10/2026",
+        "5",
+        "Pra-UAT dan pengujian sistem data arsip desa",
+        "Multimedia",
+        "Uji keterbacaan visual pamflet bersama tim",
+        "Ukuran huruf langkah SOP perlu diperbesar",
+        "Penyesuaian tipografi sebelum cetak",
+        ""
+      ],
+      [
+        "6",
+        "28/10/2026",
+        "6",
+        "UAT Website SIMA Desa dan pemasangan pamflet SOP Digital",
+        "Multimedia (Perancangan visual pamflet SOP Digital)",
+        "Desain pamflet informatif dan siap cetak",
+        "Tidak ada kendala berarti",
+        "Pemasangan pamflet di area layanan desa",
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "Putri Ravela",
+    "nim": "2402310170",
+    "program": "Informatika",
+    "competency": "Software Architecture",
+    "entries": [
+      [
+        "1",
+        "15/09/2026",
+        "1",
+        "Observasi",
+        "Software Architecture",
+        "Linimasa dan arsitektur kerja tim disepakati",
+        "Jadwal anggota tim cukup padat",
+        "Pembagian tugas harian yang jelas",
+        ""
+      ],
+      [
+        "2",
+        "23/09/2026",
+        "2",
+        "Proses klasifikasi data arsip desa",
+        "Software Architecture",
+        "Alur koordinasi klasifikasi dan software terpadu",
+        "Keterlambatan laporan progres kecil",
+        "Evaluasi singkat di akhir pertemuan",
+        ""
+      ],
+      [
+        "3",
+        "01/10/2026",
+        "3",
+        "Scanning dan digitalisasi data arsip desa",
+        "Software Architecture (Koordinasi jadwal software & scanning )",
+        "Progres teknis selesai tepat waktu",
+        "Antrean penggunaan alat scanner",
+        "Penjadwalan giliran scanning bergantian",
+        ""
+      ],
+      [
+        "4",
+        "10/10/2026",
+        "4",
+        "Finishing dan bug fixing village archive software",
+        "Software Architecture",
+        "Progres teknis selesai tepat waktu",
+        "Ada beberapa bug kecil prioritas rendah",
+        "Fokus perbaikan bug utama terlebih dahulu",
+        ""
+      ],
+      [
+        "5",
+        "14/10/2026",
+        "5",
+        "Pra-UAT dan pengujian sistem data arsip desa",
+        "Software Architecture",
+        "Seluruh modul siap memasuki tahap UAT",
+        "Tidak ada kendala berarti",
+        "Konfirmasi jadwal UAT bersama perangkat desa",
+        ""
+      ],
+      [
+        "6",
+        "28/10/2026",
+        "6",
+        "UAT Website SIMA Desa dan pemasangan pamflet SOP Digital",
+        "Software Architecture",
+        "Seluruh target teknis selesai tepat waktu",
+        "Tidak ada kendala berarti",
+        "Penyusunan laporan akhir progres teknis",
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "Faiqoh Niza Abelia",
+    "nim": "2402210414",
+    "program": "Manajemen",
+    "competency": "Public Service Management",
+    "entries": [
+      [
+        "1",
+        "15/09/2026",
+        "1",
+        "Observasi",
+        "Public Service Management (Observasi arsip fisik desa)",
+        "Kondisi awal arsip fisik desa terdata",
+        "Arsip lama masih bercampur dalam satu map",
+        "Pemilahan awal berdasarkan jenis layanan",
+        ""
+      ],
+      [
+        "2",
+        "23/09/2026",
+        "2",
+        "Proses klasifikasi data arsip desa",
+        "Public Service Management (Klasifikasi data arsip fisik desa)",
+        "Arsip fisik terklasifikasi rapi",
+        "Beberapa label dokumen sudah pudar",
+        "Pelabelan ulang dengan kode yang jelas",
+        ""
+      ],
+      [
+        "3",
+        "01/10/2026",
+        "3",
+        "Scanning dan digitalisasi data arsip desa",
+        "Public Service Management",
+        "Urutan dokumen fisik siap dipindai",
+        "Kertas arsip lama rentan robek",
+        "Penanganan hati-hati saat proses scan",
+        ""
+      ],
+      [
+        "4",
+        "10/10/2026",
+        "4",
+        "Finishing dan bug fixing village archive software",
+        "Public Service Management",
+        "Pengecekan kesesuaian arsip fisik dan digital",
+        "Ada satu berkas belum terunggah",
+        "Melengkapi unggahan berkas tersebut",
+        ""
+      ],
+      [
+        "5",
+        "14/10/2026",
+        "5",
+        "Pra-UAT dan pengujian sistem data arsip desa",
+        "Public Service Management",
+        "Alur layanan pencarian arsip berjalan lancar",
+        "Tidak ada kendala berarti",
+        "Penataan ulang map fisik di lemari arsip",
+        ""
+      ],
+      [
+        "6",
+        "28/10/2026",
+        "6",
+        "UAT Website SIMA Desa dan pemasangan pamflet SOP Digital",
+        "Public Service Management",
+        "Arsip fisik terklasifikasi rapi dan selaras digital",
+        "Tidak ada kendala berarti",
+        "Serah terima daftar arsip ke perangkat desa",
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "Liza Amelia SC",
+    "nim": "2402210415",
+    "program": "Manajemen",
+    "competency": "Oprasional Management",
+    "entries": [
+      [
+        "1",
+        "15/09/2026",
+        "1",
+        "Observasi",
+        "Oprasional Management",
+        "Alur operasional pelayanan arsip dipahami",
+        "Belum tersedia SOP tertulis sebelumnya",
+        "Menyusun kerangka materi SOP Digital",
+        ""
+      ],
+      [
+        "2",
+        "23/09/2026",
+        "2",
+        "Proses klasifikasi data arsip desa",
+        "Oprasional Management",
+        "Prosedur klasifikasi tercatat sistematis",
+        "Istilah operasional belum seragam",
+        "Penyederhanaan bahasa agar mudah dipahami",
+        ""
+      ],
+      [
+        "3",
+        "01/10/2026",
+        "3",
+        "Scanning dan digitalisasi data arsip desa",
+        "Oprasional Management",
+        "Langkah-langkah digitalisasi terdokumentasi",
+        "Perubahan kecil pada urutan scanning",
+        "Pembaruan poin pada draf materi SOP",
+        ""
+      ],
+      [
+        "4",
+        "10/10/2026",
+        "4",
+        "Finishing dan bug fixing village archive software",
+        "Oprasional Management",
+        "Alur materi SOP Digital selaras dengan aplikasi",
+        "Ada fitur baru yang perlu ditambahkan",
+        "Melengkapi panduan fitur terbaru di SOP",
+        ""
+      ],
+      [
+        "5",
+        "14/10/2026",
+        "5",
+        "Pra-UAT dan pengujian sistem data arsip desa",
+        "Oprasional Management",
+        "Simulasi pendampingan UAT berjalan lancar",
+        "Waktu pengujian perlu diatur lebih efisien",
+        "Menyiapkan panduan ringkas untuk peserta UAT",
+        ""
+      ],
+      [
+        "6",
+        "28/10/2026",
+        "6",
+        "UAT Website SIMA Desa dan pemasangan pamflet SOP Digital",
+        "Oprasional Management (Penyusunan SOP Digital & pendampingan UAT)",
+        "Dokumen SOP mudah dipahami pengguna",
+        "Tidak ada kendala berarti",
+        "Evaluasi singkat bersama operator desa",
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "Tiwi Rizqiya",
+    "nim": "2402510048",
+    "program": "Sistem Informasi",
+    "competency": "Manajemen Sistem Informasi",
+    "entries": [
+      [
+        "1",
+        "15/09/2026",
+        "1",
+        "Observasi",
+        "Manajemen Sistem Informasi",
+        "Proses bisnis kantor desa teridentifikasi",
+        "Perbedaan istilah antara tim dan perangkat",
+        "Menyamakan persepsi istilah bisnis desa",
+        ""
+      ],
+      [
+        "2",
+        "23/09/2026",
+        "2",
+        "Proses klasifikasi data arsip desa",
+        "Manajemen Sistem Informasi",
+        "Kesesuaian proses bisnis dan klasifikasi terjaga",
+        "Alur arsip masuk-keluar belum terdokumentasi",
+        "Pembuatan catatan alur arsip sederhana",
+        ""
+      ],
+      [
+        "3",
+        "01/10/2026",
+        "3",
+        "Scanning dan digitalisasi data arsip desa",
+        "Manajemen Sistem Informasi",
+        "Data digital mendukung efisiensi alur kerja",
+        "Tidak ada kendala berarti",
+        "Memantau konsistensi input metadata",
+        ""
+      ],
+      [
+        "4",
+        "10/10/2026",
+        "4",
+        "Finishing dan bug fixing village archive software",
+        "Manajemen Sistem Informasi",
+        "Draf dokumen UAT selesai disusun",
+        "Penyesuaian poin uji dengan revisi aplikasi",
+        "Pembaruan daftar periksa ( checklist ) UAT",
+        ""
+      ],
+      [
+        "5",
+        "14/10/2026",
+        "5",
+        "Pra-UAT dan pengujian sistem data arsip desa",
+        "Manajemen Sistem Informasi (Perancangan UAT & analisis proses bisnis)",
+        "Dokumen UAT siap digunakan untuk pengujian",
+        "Beberapa poin uji perlu disederhanakan",
+        "Revisi redaksi instrumen UAT",
+        ""
+      ],
+      [
+        "6",
+        "28/10/2026",
+        "6",
+        "UAT Website SIMA Desa dan pemasangan pamflet SOP Digital",
+        "Manajemen Sistem Informasi",
+        "Sistem sesuai dengan alur kerja kantor desa",
+        "Tidak ada kendala berarti",
+        "Rekapitulasi tanda tangan hasil UAT",
+        ""
+      ]
+    ]
+  }
+];
+
+const grid = document.getElementById("memberGrid");
+const search = document.getElementById("search");
+const detail = document.getElementById("detail");
+const count = document.getElementById("count");
+const listTitle = document.getElementById("listTitle");
+
+const initials = (name) => name
+  .split(/\s+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((word) => word[0])
+  .join("")
+  .toUpperCase();
+
+function renderList(query = "") {
+  const term = query.trim().toLocaleLowerCase("id");
+  const found = members.filter((member) =>
+    member.name.toLocaleLowerCase("id").includes(term)
+  );
+
+  grid.innerHTML = "";
+  count.textContent = `${found.length} dari ${members.length} anggota`;
+  listTitle.textContent = term ? "Hasil Pencarian" : "Daftar Anggota";
+  detail.classList.remove("active");
+  detail.innerHTML = "";
+  grid.style.display = "grid";
+
+  if (!found.length) {
+    grid.innerHTML = `
+      <div class="empty" style="grid-column: 1 / -1">
+        <strong>Nama tidak ditemukan</strong>
+        Coba periksa ejaan atau ketik nama yang lebih singkat.
+      </div>`;
+    return;
+  }
+
+  found.forEach((member, index) => {
+    const button = document.createElement("button");
+    button.className = "member-card";
+    button.style.animationDelay = `${index * 35}ms`;
+    button.innerHTML = `
+      <div class="avatar">${initials(member.name)}</div>
+      <div class="member-name"></div>
+      <div class="member-program"></div>
+      <div class="member-open">Lihat logbook <span>→</span></div>`;
+
+    button.querySelector(".member-name").textContent = member.name;
+    button.querySelector(".member-program").textContent = member.program;
+    button.addEventListener("click", () => openMember(member));
+    grid.appendChild(button);
+  });
+}
+
+function openMember(member) {
+  grid.style.display = "none";
+  listTitle.textContent = "Logbook Anggota";
+  count.textContent = "6 pertemuan";
+  detail.classList.add("active");
+
+  const rows = member.entries.map((row) => `
+    <tr>
+      ${row.map((value, index) => `<td>${index === 8 ? "" : escapeHTML(value)}</td>`).join("")}
+    </tr>`).join("");
+
+  detail.innerHTML = `
+    <div class="detail-top">
+      <button class="back-btn" id="back">← Kembali ke daftar anggota</button>
+      <button class="print-btn" id="print">Cetak logbook ↗</button>
+    </div>
+    <div class="profile">
+      <div>
+        <h2></h2>
+        <p></p>
+      </div>
+      <div class="profile-id">NIM<strong></strong></div>
+    </div>
+    <div class="table-card">
+      <div class="table-title">
+        <strong>Rekapitulasi Kegiatan</strong>
+        <span>6 catatan pertemuan · Tahun 2026</span>
+      </div>
+      <div class="table-scroll">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Hari/tgl</th>
+              <th>Pertemuan ke-</th>
+              <th>Uraian kegiatan</th>
+              <th>Implementasi Kompetensi/Mata Kuliah</th>
+              <th>Hasil yang Dicapai</th>
+              <th>Kendala</th>
+              <th>Tindak Lanjut</th>
+              <th>Paraf DPL</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="note">
+      Geser tabel ke samping untuk melihat seluruh kolom pada layar kecil.
+      Kolom Paraf DPL disediakan untuk pengesahan.
+    </div>`;
+
+  detail.querySelector("h2").textContent = member.name;
+  detail.querySelector(".profile p").textContent = `${member.program} · ${member.competency}`;
+  detail.querySelector(".profile-id strong").textContent = member.nim;
+  document.getElementById("back").onclick = () => renderList(search.value);
+  document.getElementById("print").onclick = () => window.print();
+  detail.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function closeIntro() {
+  const intro = document.getElementById("introScreen");
+  intro.classList.add("intro-hidden");
+  document.body.classList.remove("intro-open");
+  window.setTimeout(() => intro.remove(), 750);
+}
+
+document.getElementById("enterWebsite").addEventListener("click", closeIntro);
+search.addEventListener("input", () => renderList(search.value));
+renderList();
+  </script>
+ </body>
+</html>
